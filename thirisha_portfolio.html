@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Thirisha Sriram | Data Science Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#0a0a0f;--surface:#12121a;--card:#1a1a26;
+    --accent:#6c63ff;--accent2:#ff6584;--accent3:#43e8b0;
+    --text:#f0eeff;--muted:#8b8aaa;--border:#2a2a3e;
+  }
+  body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.7;scroll-behavior:smooth}
+  #bg-canvas{opacity:.85}
+  main{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:0 28px 80px}
+
+  nav{display:flex;justify-content:space-between;align-items:center;padding:28px 0 0;margin-bottom:80px}
+  .logo{font-family:'Playfair Display',serif;font-size:22px;letter-spacing:.5px;color:var(--text)}
+  .logo span{color:var(--accent)}
+  .nav-links{display:flex;gap:28px}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:13px;letter-spacing:.5px;text-transform:uppercase;transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+
+  .hero{margin-bottom:96px}
+  .badge{display:inline-block;background:rgba(108,99,255,.15);border:1px solid rgba(108,99,255,.3);color:#a09bff;font-size:12px;letter-spacing:1px;text-transform:uppercase;padding:6px 14px;border-radius:40px;margin-bottom:24px}
+  h1{font-family:'Playfair Display',serif;font-size:clamp(42px,7vw,72px);line-height:1.1;margin-bottom:20px}
+  h1 em{font-style:italic;color:var(--accent2)}
+  .hero-sub{font-size:17px;color:var(--muted);max-width:520px;margin-bottom:36px}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:8px;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;border:none;transition:transform .15s,opacity .15s}
+  .btn:hover{transform:translateY(-2px);opacity:.9}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-ghost{background:transparent;border:1px solid var(--border);color:var(--muted)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--text)}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:96px}
+  .stat-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;text-align:center}
+  .stat-num{font-family:'Playfair Display',serif;font-size:36px;color:var(--accent)}
+  .stat-label{font-size:13px;color:var(--muted);margin-top:4px}
+
+  .section-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent3);margin-bottom:10px}
+  h2{font-family:'Playfair Display',serif;font-size:32px;margin-bottom:36px;color:var(--text)}
+
+  .skills-section{margin-bottom:96px}
+  .skill-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+  .skill-group{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px}
+  .skill-group-title{font-size:13px;font-weight:500;letter-spacing:.5px;color:var(--accent);margin-bottom:14px;text-transform:uppercase}
+  .skill-tag{display:inline-block;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:6px;padding:5px 12px;font-size:12px;color:var(--muted);margin:4px 3px;transition:all .2s}
+  .skill-tag:hover{border-color:var(--accent);color:var(--text);background:rgba(108,99,255,.1)}
+
+  .projects-section{margin-bottom:96px}
+  .projects-grid{display:grid;gap:20px}
+  .project-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;position:relative;overflow:hidden;transition:border-color .2s,transform .2s}
+  .project-card:hover{border-color:var(--accent);transform:translateY(-3px)}
+  .project-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:16px 16px 0 0;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+  .project-card.teal::before{background:linear-gradient(90deg,var(--accent3),#1d9e75)}
+  .project-card.pink::before{background:linear-gradient(90deg,var(--accent2),#d4537e)}
+  .project-card.blue::before{background:linear-gradient(90deg,#378add,#185fa5)}
+  .project-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+  .project-name{font-family:'Playfair Display',serif;font-size:22px}
+  .project-badge{background:rgba(108,99,255,.15);border:1px solid rgba(108,99,255,.25);color:#a09bff;font-size:11px;padding:4px 10px;border-radius:20px;white-space:nowrap}
+  .project-desc{color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:18px}
+  .tech-row{display:flex;flex-wrap:wrap;gap:8px}
+  .tech-pill{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:5px;padding:4px 10px;font-size:11px;color:var(--muted)}
+
+  .about-section{margin-bottom:96px}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+  .about-text p{color:var(--muted);margin-bottom:14px;font-size:15px}
+  .about-text strong{color:var(--text)}
+  .timeline{display:flex;flex-direction:column;gap:18px}
+  .timeline-item{display:flex;gap:16px;align-items:flex-start}
+  .tl-dot{width:10px;height:10px;min-width:10px;border-radius:50%;background:var(--accent);margin-top:6px}
+  .tl-content{font-size:13px}
+  .tl-title{font-weight:500;color:var(--text)}
+  .tl-sub{color:var(--muted);font-size:12px;margin-top:2px}
+
+  .contact-section{text-align:center}
+  .contact-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:56px 40px}
+  .contact-box h2{margin-bottom:12px}
+  .contact-box p{color:var(--muted);margin-bottom:32px}
+  .contact-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+  .contact-link{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border:1px solid var(--border);border-radius:8px;text-decoration:none;color:var(--muted);font-size:13px;transition:all .2s}
+  .contact-link:hover{border-color:var(--accent);color:var(--text)}
+
+  footer{text-align:center;padding:32px 0;color:var(--muted);font-size:12px;border-top:1px solid var(--border);margin-top:40px}
+
+  @media(max-width:600px){
+    .about-grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr}
+    h1{font-size:38px}
+    .project-header{flex-direction:column;gap:8px}
+  }
+</style>
+</head>
+<body>
+<canvas id="bg-canvas" style="position:fixed;inset:0;z-index:0;pointer-events:none"></canvas>
+
+<main>
+  <nav>
+    <div class="logo">Thirisha <span>Sriram</span></div>
+    <div class="nav-links">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#certifications">Certificates</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#" onclick="downloadResume();return false;" style="background:var(--accent);color:#fff;padding:8px 16px;border-radius:6px;font-size:12px;text-decoration:none;letter-spacing:.3px">↓ Resume</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="badge">✦ Open to Opportunities</div>
+    <h1>Data Science<br/>meets <em>Empathy</em><br/>&amp; Intelligence</h1>
+    <p class="hero-sub">Hi, I'm Thirisha Sriram — a Data Science student building AI systems that truly understand people: farmers, communities, and beyond.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#projects">View My Projects</a>
+      <a class="btn btn-ghost" href="#contact">Let's Connect →</a>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-num">4</div>
+      <div class="stat-label">AI Projects Built</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">6+</div>
+      <div class="stat-label">Technologies Mastered</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">1</div>
+      <div class="stat-label">In Active Development</div>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <section class="projects-section" id="projects">
+    <div class="section-label">Featured Work</div>
+    <h2>Projects</h2>
+    <div class="projects-grid">
+
+      <div class="project-card teal">
+        <div class="project-header">
+          <div class="project-name">AgriDream</div>
+          <span class="project-badge" style="border-color:rgba(67,232,176,.3);color:#43e8b0;background:rgba(67,232,176,.1)">Streamlit App</span>
+        </div>
+        <div class="project-desc">A comprehensive agriculture platform with crop recommendation, price forecasting, emergency alerts, Tamil-language input, and NLP-based emotional distress detection for farmers — built to save lives in rural India.</div>
+        <div class="tech-row">
+          <span class="tech-pill">Python</span>
+          <span class="tech-pill">Streamlit</span>
+          <span class="tech-pill">NLP</span>
+          <span class="tech-pill">Emotion AI</span>
+          <span class="tech-pill">SMS Alerts</span>
+        </div>
+        <div style="margin-top:16px">
+          <a href="https://gitagridream25-thiris.streamlit.app/" target="_blank" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#43e8b0;text-decoration:none;border:1px solid rgba(67,232,176,.3);border-radius:6px;padding:6px 14px;transition:all .2s" onmouseover="this.style.background='rgba(67,232,176,.12)'" onmouseout="this.style.background='transparent'">🚀 View Live App →</a>
+        </div>
+      </div>
+
+      <div class="project-card pink">
+        <div class="project-header">
+          <div class="project-name">AgriCare AI</div>
+          <span class="project-badge" style="border-color:rgba(255,101,132,.3);color:#ff8fa3;background:rgba(255,101,132,.1)">Nested Module</span>
+        </div>
+        <div class="project-desc">Emotion-aware farming assistant nested inside AgriDream. Detects farmer distress in real-time and optionally triggers emergency SMS alerts to family members or agricultural officers.</div>
+        <div class="tech-row">
+          <span class="tech-pill">Sentiment Analysis</span>
+          <span class="tech-pill">Fast2SMS</span>
+          <span class="tech-pill">ntfy.sh</span>
+          <span class="tech-pill">BERT</span>
+          <span class="tech-pill">Python</span>
+        </div>
+        <div style="margin-top:16px">
+          <a href="https://gitagridream25-thiris.streamlit.app/" target="_blank" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#ff8fa3;text-decoration:none;border:1px solid rgba(255,101,132,.3);border-radius:6px;padding:6px 14px;transition:all .2s" onmouseover="this.style.background='rgba(255,101,132,.12)'" onmouseout="this.style.background='transparent'">🚀 View Live App →</a>
+        </div>
+      </div>
+
+      <div class="project-card blue">
+        <div class="project-header">
+          <div class="project-name">MultiMind AI</div>
+          <span class="project-badge" style="border-color:rgba(55,138,221,.3);color:#7eb8f5;background:rgba(55,138,221,.1)">🔧 In Progress</span>
+        </div>
+        <div class="project-desc">An integrity-aware autonomous AI orchestration system built as part of my Agentic AI learning journey. Unlike a normal chatbot, MultiMind AI works like a coordinated team of AI agents — each with a specific responsibility: planning, supervising, researching, generating code, validating outputs, reflecting on performance, and managing memory.<br/><br/>The system follows the flow: <strong style="color:var(--text)">Reason → Plan → Execute → Validate → Reflect → Remember</strong>.<br/><br/>Evolved from a simple LangGraph practice system into a production-style autonomous orchestration platform focused on correctness, governance, and system integrity.</div>
+        <div class="tech-row">
+          <span class="tech-pill">LangGraph</span>
+          <span class="tech-pill">SQLite</span>
+          <span class="tech-pill">FAISS</span>
+          <span class="tech-pill">MCP</span>
+          <span class="tech-pill">Multi-agent</span>
+          <span class="tech-pill">Trust Scoring</span>
+          <span class="tech-pill">Observability</span>
+          <span class="tech-pill">Python</span>
+        </div>
+        <div style="margin-top:16px">
+          <a href="https://github.com/thirisha2006-S/MultiMind-AI" target="_blank" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#7eb8f5;text-decoration:none;border:1px solid rgba(55,138,221,.3);border-radius:6px;padding:6px 14px;transition:all .2s" onmouseover="this.style.background='rgba(55,138,221,.15)'" onmouseout="this.style.background='transparent'">⌥ View on GitHub →</a>
+        </div>
+      </div>
+
+      <div class="project-card" style="--card-accent:#a855f7">
+        <div class="project-card" style="position:relative;overflow:hidden"></div>
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;border-radius:16px 16px 0 0;background:linear-gradient(90deg,#a855f7,#6c63ff,#43e8b0)"></div>
+        <div class="project-header">
+          <div class="project-name">Infinity Explorer</div>
+          <span class="project-badge" style="border-color:rgba(168,85,247,.3);color:#c084fc;background:rgba(168,85,247,.1)">🔧 In Progress</span>
+        </div>
+        <div class="project-desc">An AI-powered exploration universe where players travel across real-world locations, space, oceans, underground worlds, spiritual realms, and dream-career simulations — all guided by emotionally intelligent AI companions that remember, adapt, and grow with the player.<br/><br/>Not just a game — a mix of simulation, education, storytelling, emotional AI, and life experience. Think Google Earth + RPG + AI companions + realistic travel simulation, merged into one living universe.</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px">
+          <span style="background:rgba(168,85,247,.08);border:1px solid rgba(168,85,247,.2);border-radius:5px;padding:4px 10px;font-size:11px;color:#c084fc">🌍 Earth Exploration</span>
+          <span style="background:rgba(168,85,247,.08);border:1px solid rgba(168,85,247,.2);border-radius:5px;padding:4px 10px;font-size:11px;color:#c084fc">🚀 Space World</span>
+          <span style="background:rgba(168,85,247,.08);border:1px solid rgba(168,85,247,.2);border-radius:5px;padding:4px 10px;font-size:11px;color:#c084fc">🌊 Deep Sea</span>
+          <span style="background:rgba(168,85,247,.08);border:1px solid rgba(168,85,247,.2);border-radius:5px;padding:4px 10px;font-size:11px;color:#c084fc">✨ Spiritual Realm</span>
+          <span style="background:rgba(168,85,247,.08);border:1px solid rgba(168,85,247,.2);border-radius:5px;padding:4px 10px;font-size:11px;color:#c084fc">💼 Career Simulator</span>
+          <span style="background:rgba(168,85,247,.08);border:1px solid rgba(168,85,247,.2);border-radius:5px;padding:4px 10px;font-size:11px;color:#c084fc">👻 Mystery Realm</span>
+        </div>
+        <div class="tech-row">
+          <span class="tech-pill">Emotional AI</span>
+          <span class="tech-pill">AI Companions</span>
+          <span class="tech-pill">Python</span>
+          <span class="tech-pill">NLP</span>
+          <span class="tech-pill">Memory Systems</span>
+          <span class="tech-pill">Game Design</span>
+          <span class="tech-pill">Procedural Storytelling</span>
+        </div>
+        <div style="margin-top:16px">
+          <a href="https://github.com/thirisha2006-S/Infinity-Explorer" target="_blank" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#c084fc;text-decoration:none;border:1px solid rgba(168,85,247,.3);border-radius:6px;padding:6px 14px;transition:all .2s" onmouseover="this.style.background='rgba(168,85,247,.12)'" onmouseout="this.style.background='transparent'">⌥ View on GitHub →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="skills-section" id="skills">
+    <div class="section-label">What I Work With</div>
+    <h2>Skills &amp; Technologies</h2>
+    <div class="skill-groups">
+      <div class="skill-group">
+        <div class="skill-group-title">AI / ML</div>
+        <span class="skill-tag">Machine Learning</span>
+        <span class="skill-tag">NLP</span>
+        <span class="skill-tag">Emotion AI</span>
+        <span class="skill-tag">Sentiment Analysis</span>
+        <span class="skill-tag">BERT</span>
+        <span class="skill-tag">Multi-agent AI</span>
+        <span class="skill-tag">LangGraph</span>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Development</div>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">Streamlit</span>
+        <span class="skill-tag">Pandas</span>
+        <span class="skill-tag">NumPy</span>
+        <span class="skill-tag">Scikit-learn</span>
+        <span class="skill-tag">FAISS</span>
+        <span class="skill-tag">SQLite</span>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Tools &amp; Concepts</div>
+        <span class="skill-tag">Agentic AI</span>
+        <span class="skill-tag">MCP Protocol</span>
+        <span class="skill-tag">Observability</span>
+        <span class="skill-tag">Git</span>
+        <span class="skill-tag">Data Analysis</span>
+        <span class="skill-tag">Problem Solving</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- CERTIFICATIONS -->
+  <section style="margin-bottom:96px" id="certifications">
+    <div class="section-label">Proof of Work</div>
+    <h2>Certifications &amp; Awards</h2>
+
+    <!-- Awards highlight -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:32px">
+      <div style="background:linear-gradient(135deg,rgba(108,99,255,.15),rgba(255,101,132,.1));border:1px solid rgba(108,99,255,.3);border-radius:16px;padding:24px;display:flex;gap:16px;align-items:flex-start">
+        <div style="font-size:28px">🏆</div>
+        <div>
+          <div style="font-weight:500;color:var(--text);font-size:15px">Best Performance Award</div>
+          <div style="color:var(--muted);font-size:13px;margin-top:4px">IntersForge · Oct 2025</div>
+          <div style="color:#a09bff;font-size:12px;margin-top:6px">Exceptional delivery &amp; proactive problem-solving during internship</div>
+        </div>
+      </div>
+      <div style="background:linear-gradient(135deg,rgba(67,232,176,.1),rgba(108,99,255,.1));border:1px solid rgba(67,232,176,.25);border-radius:16px;padding:24px;display:flex;gap:16px;align-items:flex-start">
+        <div style="font-size:28px">🌟</div>
+        <div>
+          <div style="font-weight:500;color:var(--text);font-size:15px">Best Campus Ambassador</div>
+          <div style="color:var(--muted);font-size:13px;margin-top:4px">IntersForge · Feb 2026</div>
+          <div style="color:#43e8b0;font-size:12px;margin-top:6px">Led campus outreach &amp; increased student sign-ups across Chennai</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cert grid -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">
+
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;display:flex;gap:14px;align-items:flex-start">
+        <div style="width:36px;height:36px;border-radius:8px;background:rgba(0,112,204,.2);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">🎓</div>
+        <div>
+          <div style="font-size:13px;font-weight:500;color:var(--text)">Machine Learning Program</div>
+          <div style="font-size:11px;color:var(--accent);margin-top:3px">Infosys Springboard</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">Jul 2025</div>
+        </div>
+      </div>
+
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;display:flex;gap:14px;align-items:flex-start">
+        <div style="width:36px;height:36px;border-radius:8px;background:rgba(0,112,204,.2);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">🧠</div>
+        <div>
+          <div style="font-size:13px;font-weight:500;color:var(--text)">Deep Learning for Developers</div>
+          <div style="font-size:11px;color:var(--accent);margin-top:3px">Infosys Springboard</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">Jul 2025</div>
+        </div>
+      </div>
+
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;display:flex;gap:14px;align-items:flex-start">
+        <div style="width:36px;height:36px;border-radius:8px;background:rgba(0,112,204,.2);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">📊</div>
+        <div>
+          <div style="font-size:13px;font-weight:500;color:var(--text)">Minitab – Data Analytics</div>
+          <div style="font-size:11px;color:var(--accent);margin-top:3px">Infosys Springboard</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">Jul 2025</div>
+        </div>
+      </div>
+
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;display:flex;gap:14px;align-items:flex-start">
+        <div style="width:36px;height:36px;border-radius:8px;background:rgba(0,112,204,.2);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">📈</div>
+        <div>
+          <div style="font-size:13px;font-weight:500;color:var(--text)">Power BI – HR Dashboard</div>
+          <div style="font-size:11px;color:var(--accent);margin-top:3px">Infosys Springboard</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">Jan 2026</div>
+        </div>
+      </div>
+
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;display:flex;gap:14px;align-items:flex-start">
+        <div style="width:36px;height:36px;border-radius:8px;background:rgba(0,112,204,.2);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">📉</div>
+        <div>
+          <div style="font-size:13px;font-weight:500;color:var(--text)">Tableau – Financial Dashboard</div>
+          <div style="font-size:11px;color:var(--accent);margin-top:3px">Infosys Springboard</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">Jan 2026</div>
+        </div>
+      </div>
+
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;display:flex;gap:14px;align-items:flex-start">
+        <div style="width:36px;height:36px;border-radius:8px;background:rgba(255,193,7,.15);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">💻</div>
+        <div>
+          <div style="font-size:13px;font-weight:500;color:var(--text)">Excel Training | Microsoft</div>
+          <div style="font-size:11px;color:#f5a623;margin-top:3px">IBM SkillsBuild</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">Jul 2025 · 8.5 hrs</div>
+        </div>
+      </div>
+
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;display:flex;gap:14px;align-items:flex-start">
+        <div style="width:36px;height:36px;border-radius:8px;background:rgba(255,101,132,.15);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">🐍</div>
+        <div>
+          <div style="font-size:13px;font-weight:500;color:var(--text)">Python Programming</div>
+          <div style="font-size:11px;color:#ff8fa3;margin-top:3px">Pantech e Learning</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">Jan 2025</div>
+        </div>
+      </div>
+
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;display:flex;gap:14px;align-items:flex-start">
+        <div style="width:36px;height:36px;border-radius:8px;background:rgba(67,232,176,.12);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">⚡</div>
+        <div>
+          <div style="font-size:13px;font-weight:500;color:var(--text)">ML and its Applications Workshop</div>
+          <div style="font-size:11px;color:#43e8b0;margin-top:3px">Futuro Focus</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">Mar 2025</div>
+        </div>
+      </div>
+
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;display:flex;gap:14px;align-items:flex-start">
+        <div style="width:36px;height:36px;border-radius:8px;background:rgba(67,232,176,.12);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">🤖</div>
+        <div>
+          <div style="font-size:13px;font-weight:500;color:var(--text)">AI and its Applications Workshop</div>
+          <div style="font-size:11px;color:#43e8b0;margin-top:3px">VEI Technologies</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">Oct 2024</div>
+        </div>
+      </div>
+
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;display:flex;gap:14px;align-items:flex-start">
+        <div style="width:36px;height:36px;border-radius:8px;background:rgba(108,99,255,.2);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">🏅</div>
+        <div>
+          <div style="font-size:13px;font-weight:500;color:var(--text)">Data Science — Course Completion</div>
+          <div style="font-size:11px;color:var(--accent);margin-top:3px">IntersForge</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">Jul – Sep 2025</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about-section" id="about">
+    <div class="section-label">My Story</div>
+    <h2>About Me</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm <strong>Thirisha Sriram</strong>, a Data Science student at <strong>PERI Institute of Technology</strong>, Mannivakkam. Originally from Paradarami village, I'm passionate about building AI systems that create real impact for real people.</p>
+        <p>My work spans <strong>emotional AI for farmers</strong> (AgriDream), <strong>agentic AI orchestration</strong> (MultiMind AI), and the intersection of intelligence, trust, and governance in autonomous systems.</p>
+        <p>Currently completing a <strong>3-month Data Science internship</strong>, building my way toward a career at <strong>Tata Consultancy Services (TCS)</strong>.</p>
+        <div style="margin-top:20px;padding:16px 20px;background:rgba(108,99,255,.08);border:1px solid rgba(108,99,255,.2);border-radius:12px">
+          <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent3);margin-bottom:12px">Languages Spoken</div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <div style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:8px;padding:8px 14px">
+              <span style="font-size:18px">🇬🇧</span>
+              <div>
+                <div style="font-size:13px;font-weight:500;color:var(--text)">English</div>
+                <div style="font-size:11px;color:var(--muted)">Fluent</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:8px;padding:8px 14px">
+              <span style="font-size:18px">🇮🇳</span>
+              <div>
+                <div style="font-size:13px;font-weight:500;color:var(--text)">Tamil</div>
+                <div style="font-size:11px;color:var(--muted)">Native</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:8px;padding:8px 14px">
+              <span style="font-size:18px">🇮🇳</span>
+              <div>
+                <div style="font-size:13px;font-weight:500;color:var(--text)">Telugu</div>
+                <div style="font-size:11px;color:var(--muted)">Fluent</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-title">Data Science Internship</div>
+            <div class="tl-sub">3-month program · Currently active</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="tl-dot" style="background:#a855f7"></div>
+          <div class="tl-content">
+            <div class="tl-title">Infinity Explorer — AI Game Universe</div>
+            <div class="tl-sub">AI-powered exploration game with emotional companions</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="tl-dot" style="background:#7eb8f5"></div>
+          <div class="tl-content">
+            <div class="tl-title">MultiMind AI — In Active Development</div>
+            <div class="tl-sub">Agentic AI orchestration system · LangGraph + FAISS</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="tl-dot" style="background:var(--accent2)"></div>
+          <div class="tl-content">
+            <div class="tl-title">Built AgriDream + AgriCare AI</div>
+            <div class="tl-sub">Full-stack AI platform for farmers</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="tl-dot" style="background:var(--accent3)"></div>
+          <div class="tl-content">
+            <div class="tl-title">B.Tech Data Science</div>
+            <div class="tl-sub">PERI Institute of Technology, Mannivakkam</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <div class="contact-box">
+      <div class="section-label" style="margin-bottom:10px">Get In Touch</div>
+      <h2 style="margin-bottom:12px">Let's Build Something</h2>
+      <p>Open to opportunities, collaborations, and conversations about AI for social good.</p>
+      <div style="margin:24px auto;max-width:480px;background:rgba(108,99,255,.08);border:1px solid rgba(108,99,255,.25);border-radius:12px;padding:20px 24px">
+        <div style="font-size:16px;margin-bottom:8px">💡 Need a Website or App?</div>
+        <p style="color:var(--muted);font-size:14px;margin-bottom:12px">I can build websites and apps for you! Whether it's a portfolio, business site, or AI-powered app — let's make it happen.</p>
+        <div style="font-size:14px;color:var(--text)">📧 <strong>thirishasriram079@gmail.com</strong></div>
+      </div>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:thirishasriram079@gmail.com?subject=Opportunity%20for%20Thirisha%20Sriram">✉ Email Me</a>
+        <a class="contact-link" href="https://www.linkedin.com/in/thirisha-s-a300512b4" target="_blank">in LinkedIn</a>
+        <a class="contact-link" href="https://github.com/thirisha2006-S" target="_blank">⌥ GitHub</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Crafted with care by Thirisha Sriram &nbsp;·&nbsp; Data Science @ PERI Institute of Technology
+</footer>
+
+<script>
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, particles, orbs;
+
+function resize(){
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+
+function initParticles(){
+  particles = Array.from({length:80}, () => ({
+    x: Math.random()*W,
+    y: Math.random()*H,
+    r: Math.random()*1.5+0.3,
+    dx: (Math.random()-.5)*0.4,
+    dy: (Math.random()-.5)*0.4,
+    alpha: Math.random()*0.5+0.1,
+    color: Math.random()>0.5 ? '108,99,255' : Math.random()>0.5 ? '255,101,132' : '67,232,176'
+  }));
+  orbs = [
+    {x:W*0.15, y:H*0.2, r:280, dx:0.3, dy:0.2, color:'108,99,255', alpha:0.07},
+    {x:W*0.8,  y:H*0.6, r:220, dx:-0.25, dy:0.3, color:'255,101,132', alpha:0.06},
+    {x:W*0.5,  y:H*0.85,r:200, dx:0.2,  dy:-0.2, color:'67,232,176',  alpha:0.05},
+  ];
+}
+
+function drawOrb(o){
+  const g = ctx.createRadialGradient(o.x,o.y,0,o.x,o.y,o.r);
+  g.addColorStop(0, `rgba(${o.color},${o.alpha})`);
+  g.addColorStop(1, `rgba(${o.color},0)`);
+  ctx.beginPath();
+  ctx.arc(o.x,o.y,o.r,0,Math.PI*2);
+  ctx.fillStyle = g;
+  ctx.fill();
+}
+
+function drawGrid(){
+  ctx.strokeStyle = 'rgba(108,99,255,0.04)';
+  ctx.lineWidth = 0.5;
+  const gap = 60;
+  for(let x=0;x<W;x+=gap){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+  for(let y=0;y<H;y+=gap){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+}
+
+function animate(){
+  ctx.clearRect(0,0,W,H);
+
+  drawGrid();
+
+  orbs.forEach(o=>{
+    drawOrb(o);
+    o.x += o.dx; o.y += o.dy;
+    if(o.x < -o.r || o.x > W+o.r) o.dx *= -1;
+    if(o.y < -o.r || o.y > H+o.r) o.dy *= -1;
+  });
+
+  particles.forEach(p=>{
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle = `rgba(${p.color},${p.alpha})`;
+    ctx.fill();
+    p.x += p.dx; p.y += p.dy;
+    if(p.x<0||p.x>W) p.dx*=-1;
+    if(p.y<0||p.y>H) p.dy*=-1;
+  });
+
+  requestAnimationFrame(animate);
+}
+
+resize();
+initParticles();
+animate();
+window.addEventListener('resize', ()=>{ resize(); initParticles(); });
+</script>
+<script>
+(function(){
+  const canvas = document.getElementById('bg-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles, mouse = {x:0,y:0};
+
+  function resize(){
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+
+  function randomBetween(a,b){return a+(b-a)*Math.random()}
+
+  function makeParticle(){
+    return {
+      x: randomBetween(0,W),
+      y: randomBetween(0,H),
+      vx: randomBetween(-0.3,0.3),
+      vy: randomBetween(-0.3,0.3),
+      r: randomBetween(1,2.5),
+      alpha: randomBetween(0.1,0.5),
+      color: ['#6c63ff','#ff6584','#43e8b0'][Math.floor(Math.random()*3)]
+    }
+  }
+
+  function init(){
+    resize();
+    particles = Array.from({length:120},makeParticle);
+  }
+
+  // Orbs
+  const orbs = [
+    {x:0.15,y:0.2,r:320,color:'rgba(108,99,255,0.07)',vx:0.0003,vy:0.0002},
+    {x:0.8,y:0.7,r:280,color:'rgba(255,101,132,0.06)',vx:-0.0002,vy:0.0003},
+    {x:0.5,y:0.5,r:200,color:'rgba(67,232,176,0.05)',vx:0.0002,vy:-0.0002},
+  ];
+  let t = 0;
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+
+    // Animated orbs
+    orbs.forEach(o=>{
+      const cx = (o.x + Math.sin(t*o.vx*100)*0.12) * W;
+      const cy = (o.y + Math.cos(t*o.vy*100)*0.12) * H;
+      const g = ctx.createRadialGradient(cx,cy,0,cx,cy,o.r);
+      g.addColorStop(0,o.color);
+      g.addColorStop(1,'transparent');
+      ctx.fillStyle=g;
+      ctx.beginPath();
+      ctx.arc(cx,cy,o.r,0,Math.PI*2);
+      ctx.fill();
+    });
+
+    // Mouse glow
+    const mg = ctx.createRadialGradient(mouse.x,mouse.y,0,mouse.x,mouse.y,180);
+    mg.addColorStop(0,'rgba(108,99,255,0.08)');
+    mg.addColorStop(1,'transparent');
+    ctx.fillStyle=mg;
+    ctx.beginPath();
+    ctx.arc(mouse.x,mouse.y,180,0,Math.PI*2);
+    ctx.fill();
+
+    // Particles + connections
+    particles.forEach((p,i)=>{
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<0)p.x=W; if(p.x>W)p.x=0;
+      if(p.y<0)p.y=H; if(p.y>H)p.y=0;
+
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=p.color;
+      ctx.globalAlpha=p.alpha;
+      ctx.fill();
+      ctx.globalAlpha=1;
+
+      // Connect nearby particles
+      for(let j=i+1;j<particles.length;j++){
+        const q=particles[j];
+        const dx=p.x-q.x, dy=p.y-q.y;
+        const dist=Math.sqrt(dx*dx+dy*dy);
+        if(dist<120){
+          ctx.beginPath();
+          ctx.moveTo(p.x,p.y);
+          ctx.lineTo(q.x,q.y);
+          ctx.strokeStyle=p.color;
+          ctx.globalAlpha=(1-dist/120)*0.12;
+          ctx.lineWidth=0.5;
+          ctx.stroke();
+          ctx.globalAlpha=1;
+        }
+      }
+    });
+
+    // Flowing grid lines
+    ctx.globalAlpha=0.025;
+    ctx.strokeStyle='#6c63ff';
+    ctx.lineWidth=0.5;
+    const gridSize=80;
+    const offsetX=(t*8)%gridSize;
+    const offsetY=(t*5)%gridSize;
+    for(let x=offsetX-gridSize;x<W+gridSize;x+=gridSize){
+      ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();
+    }
+    for(let y=offsetY-gridSize;y<H+gridSize;y+=gridSize){
+      ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();
+    }
+    ctx.globalAlpha=1;
+
+    t+=0.016;
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize',()=>{resize();});
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',function(e){
+      const href=this.getAttribute('href');
+      if(href==='#')return;
+      const target=document.querySelector(href);
+      if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});}
+    });
+  });
+  window.addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;});
+  init();
+  draw();
+  function downloadResume(){
+    const b64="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";
+    const binary=atob(b64);
+    const bytes=new Uint8Array(binary.length);
+    for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+    const blob=new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;a.download='Thirisha_Sriram_Resume.docx';
+    document.body.appendChild(a);a.click();
+    document.body.removeChild(a);URL.revokeObjectURL(url);
+  }
+  window.downloadResume=downloadResume;
+})();
+</script>
+</body>
+</html>
