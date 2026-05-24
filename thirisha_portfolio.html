@@ -17,7 +17,7 @@
   main{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:0 28px 80px}
 
   nav{display:flex;justify-content:space-between;align-items:center;padding:28px 0 0;margin-bottom:80px}
-  .logo{font-family:'Playfair Display',serif;font-size:22px;letter-spacing:.5px;color:var(--text)}
+  .logo{font-family:'Playfair Display',serif;font-size:28px;letter-spacing:.5px;color:var(--text)}
   .logo span{color:var(--accent)}
   .nav-links{display:flex;gap:28px}
   .nav-links a{color:var(--muted);text-decoration:none;font-size:13px;letter-spacing:.5px;text-transform:uppercase;transition:color .2s}
@@ -25,7 +25,7 @@
 
   .hero{margin-bottom:96px}
   .badge{display:inline-block;background:rgba(108,99,255,.15);border:1px solid rgba(108,99,255,.3);color:#a09bff;font-size:12px;letter-spacing:1px;text-transform:uppercase;padding:6px 14px;border-radius:40px;margin-bottom:24px}
-  h1{font-family:'Playfair Display',serif;font-size:clamp(42px,7vw,72px);line-height:1.1;margin-bottom:20px}
+  h1{font-family:'Playfair Display',serif;font-size:clamp(32px,5vw,52px);line-height:1.1;margin-bottom:20px}
   h1 em{font-style:italic;color:var(--accent2)}
   .hero-sub{font-size:17px;color:var(--muted);max-width:520px;margin-bottom:36px}
   .cta-row{display:flex;gap:14px;flex-wrap:wrap}
@@ -58,6 +58,7 @@
   .project-card.teal::before{background:linear-gradient(90deg,var(--accent3),#1d9e75)}
   .project-card.pink::before{background:linear-gradient(90deg,var(--accent2),#d4537e)}
   .project-card.blue::before{background:linear-gradient(90deg,#378add,#185fa5)}
+  .project-card.purple::before{background:linear-gradient(90deg,#a855f7,#6c63ff,#43e8b0)}
   .project-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
   .project-name{font-family:'Playfair Display',serif;font-size:22px}
   .project-badge{background:rgba(108,99,255,.15);border:1px solid rgba(108,99,255,.25);color:#a09bff;font-size:11px;padding:4px 10px;border-radius:20px;white-space:nowrap}
@@ -113,7 +114,7 @@
   <!-- HERO -->
   <section class="hero">
     <div class="badge">✦ Open to Opportunities</div>
-    <h1>Data Science<br/>meets <em>Empathy</em><br/>&amp; Intelligence</h1>
+    <h1><span style="font-size:clamp(28px,4vw,42px);color:var(--text)">Data Science</span><br/><em style="color:var(--accent2);font-style:italic;font-size:clamp(36px,5.5vw,56px)">meets Empathy</em><br/><span style="font-size:clamp(28px,4vw,42px);color:var(--text)">&amp; Intelligence</span></h1>
     <p class="hero-sub">Hi, I'm Thirisha Sriram — a Data Science student building AI systems that truly understand people: farmers, communities, and beyond.</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="#projects">View My Projects</a>
@@ -200,9 +201,7 @@
         </div>
       </div>
 
-      <div class="project-card" style="--card-accent:#a855f7">
-        <div class="project-card" style="position:relative;overflow:hidden"></div>
-        <div style="position:absolute;top:0;left:0;right:0;height:3px;border-radius:16px 16px 0 0;background:linear-gradient(90deg,#a855f7,#6c63ff,#43e8b0)"></div>
+      <div class="project-card purple">
         <div class="project-header">
           <div class="project-name">Infinity Explorer</div>
           <span class="project-badge" style="border-color:rgba(168,85,247,.3);color:#c084fc;background:rgba(168,85,247,.1)">🔧 In Progress</span>
