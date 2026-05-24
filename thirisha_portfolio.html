@@ -87,12 +87,29 @@
 
   footer{text-align:center;padding:32px 0;color:var(--muted);font-size:12px;border-top:1px solid var(--border);margin-top:40px}
 
-  @media(max-width:600px){
-    .about-grid{grid-template-columns:1fr}
-    .stats{grid-template-columns:1fr}
-    h1{font-size:38px}
-    .project-header{flex-direction:column;gap:8px}
-  }
+@media(max-width:600px){
+     .about-grid{grid-template-columns:1fr}
+     .stats{grid-template-columns:1fr}
+     h1{font-size:38px}
+     .project-header{flex-direction:column;gap:8px}
+     .logo{font-size:24px}
+     .nav-links{gap:16px}
+     .nav-links a{font-size:11px;gap:4px}
+     .hero-sub{font-size:15px}
+     .btn{padding:10px 20px;font-size:13px}
+     main{padding:0 20px 60px}
+     nav{padding:20px 0 0;margin-bottom:50px}
+     .hero{margin-bottom:60px}
+     h2{font-size:28px}
+     .stat-card{padding:20px}
+   }
+   @media(max-width:400px){
+     h1{font-size:32px}
+     .logo{font-size:22px}
+     .hero-sub{font-size:14px}
+     .section-label,.stat-label{font-size:12px}
+     .tech-pill,.skill-tag{font-size:10px}
+   }
 </style>
 </head>
 <body>
